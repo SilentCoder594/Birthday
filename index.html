@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, My Love! 🎂</title>
+    <meta name="description" content="A special birthday surprise filled with memories and love.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap"
+        rel="stylesheet">
+
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Animated Background -->
+    <div id="particles-container" class="particles-container"></div>
+
+    <!-- Floating Hearts Container -->
+    <div id="hearts-container" class="hearts-container"></div>
+
+    <!-- ==================== COUNTDOWN SECTION ==================== -->
+    <section id="hero" class="hero">
+        <div class="hero-content glass-card">
+            <div class="sparkle-wrapper">
+                <h1 class="hero-title">
+                    <span class="title-line">A Special Day</span>
+                    <span class="title-line accent">is Coming...</span>
+                </h1>
+            </div>
+            <p class="hero-subtitle">The countdown to celebrate the most amazing person ✨</p>
+
+            <div class="countdown-container">
+                <div class="countdown-item glass-card-sm">
+                    <span id="days" class="countdown-value">00</span>
+                    <span class="countdown-label">Days</span>
+                </div>
+                <div class="countdown-separator">:</div>
+                <div class="countdown-item glass-card-sm">
+                    <span id="hours" class="countdown-value">00</span>
+                    <span class="countdown-label">Hours</span>
+                </div>
+                <div class="countdown-separator">:</div>
+                <div class="countdown-item glass-card-sm">
+                    <span id="minutes" class="countdown-value">00</span>
+                    <span class="countdown-label">Minutes</span>
+                </div>
+                <div class="countdown-separator">:</div>
+                <div class="countdown-item glass-card-sm">
+                    <span id="seconds" class="countdown-value">00</span>
+                    <span class="countdown-label">Seconds</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== GIFT REVEAL SECTION ==================== -->
+    <section id="gift-section" class="gift-section hidden">
+        <div class="gift-container">
+            <div class="birthday-badge">
+                <span>🎂</span>
+            </div>
+            <h2 class="gift-headline shimmer-text">Happy Birthday!</h2>
+            <p class="gift-subtext">Tap the gift to unwrap your surprise 💝</p>
+
+            <div id="gift-box" class="gift-box">
+                <div class="gift-glow"></div>
+                <div class="gift-lid">
+                    <div class="gift-bow">
+                        <div class="bow-left"></div>
+                        <div class="bow-right"></div>
+                        <div class="bow-center"></div>
+                    </div>
+                </div>
+                <div class="gift-base">
+                    <div class="gift-ribbon-v"></div>
+                    <div class="gift-ribbon-h"></div>
+                    <span class="gift-icon">🎁</span>
+                </div>
+            </div>
+
+            <p class="tap-hint">
+                <span class="tap-icon">👆</span> Tap me!
+            </p>
+        </div>
+    </section>
+
+    <!-- ==================== MAIN CONTENT (Hidden until gift opened) ==================== -->
+    <main id="main-content" class="main-content hidden">
+
+        <!-- Photo Gallery Section -->
+        <section class="gallery-section">
+            <div class="section-header">
+                <span class="section-icon">📸</span>
+                <h2 class="section-title">Our Beautiful Memories</h2>
+                <p class="section-subtitle">Every moment with you is a treasure I hold dear</p>
+                <div class="section-divider">
+                    <span class="divider-heart">💕</span>
+                </div>
+            </div>
+
+            <div class="photo-grid" id="photo-grid">
+                <!-- Our Special Photos -->
+                <div class="photo-item" data-index="0">
+                    <img src="images/1st pic together.jpeg" alt="Our First Picture Together" class="photo-image">
+                    <div class="photo-overlay">
+                        <span class="photo-caption">Our 1st Pic Together 💕</span>
+                    </div>
+                </div>
+                <div class="photo-item" data-index="1">
+                    <img src="images/Movie date.jpeg" alt="Movie Date" class="photo-image">
+                    <div class="photo-overlay">
+                        <span class="photo-caption">Movie Date 🎬</span>
+                    </div>
+                </div>
+                <div class="photo-item" data-index="2">
+                    <img src="images/lunch together.jpeg" alt="Lunch Together" class="photo-image">
+                    <div class="photo-overlay">
+                        <span class="photo-caption">Lunch Together 🍽️</span>
+                    </div>
+                </div>
+            </div>
+
+            <p class="gallery-hint">
+                <span>💡</span> Click any photo to view it larger
+            </p>
+        </section>
+
+        <!-- Video Gallery Section -->
+        <section class="video-section">
+            <div class="section-header">
+                <span class="section-icon">🎬</span>
+                <h2 class="section-title">I Miss You Alot</h2>
+                <p class="section-subtitle">Keep on watching these 💕</p>
+                <div class="section-divider">
+                    <span class="divider-heart">💖</span>
+                </div>
+            </div>
+
+            <div class="video-grid" id="video-grid">
+                <!-- Video 1 -->
+                <div class="video-item glass-card">
+                    <div class="video-wrapper">
+                        <video class="video-player" controls>
+                            <source src="videos/1st video.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">Beautiful You</h3>
+                        <p class="video-description">The most beautiful person in my world 💖</p>
+                    </div>
+                </div>
+
+                <!-- Video 2 -->
+                <div class="video-item glass-card">
+                    <div class="video-wrapper">
+                        <video class="video-player" controls>
+                            <source src="videos/Together.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">Our First Metro Ride</h3>
+                        <p class="video-description">The journey where every moment felt magical 🚇💕</p>
+                    </div>
+                </div>
+
+                <!-- Video 3 -->
+                <div class="video-item glass-card">
+                    <div class="video-wrapper">
+                        <video class="video-player video-rotated" controls>
+                            <source src="videos/WhatsApp Video 2025-10-12 at 23.00.14_a3f0fcfb.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">You Are The Best Person</h3>
+                        <p class="video-description">The video I really love 💝</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Letter Section -->
+        <section class="letter-section">
+            <div class="letter-container">
+                <div class="letter-envelope">
+                    <div class="envelope-flap"></div>
+                </div>
+
+                <div class="letter-paper glass-card">
+                    <div class="letter-decoration-top">
+                        <span>💌</span>
+                    </div>
+
+                    <div class="letter-header">
+                        <span class="letter-date">January 9th, 2026</span>
+                    </div>
+
+                    <h3 class="letter-greeting">Dearest Love,</h3>
+
+                    <div class="letter-body">
+                        <p>
+                            On this beautiful day, I want to take a moment to celebrate the incredible person you are.
+                            Every day with you feels like a gift, and today, on your special day, I want you to know
+                            just how much you mean to me.
+                        </p>
+                        <p>
+                            From the moment we met, my life has been filled with more joy, laughter, and love than
+                            I ever thought possible. Your smile lights up my darkest days, and your kindness
+                            inspires me to be a better person.
+                        </p>
+                        <p>
+                            I cherish every memory we've made together – from our silly inside jokes to our
+                            deep conversations under the stars. You are my best friend, my confidant, and my
+                            greatest adventure.
+                        </p>
+                        <p>
+                            May this new year of your life bring you all the happiness, success, and dreams
+                            come true that you deserve. I promise to be by your side, cheering you on,
+                            holding your hand, and loving you more with each passing day.
+                        </p>
+                        <p class="letter-highlight">
+                            Happy Birthday, my love. Here's to us, and to all the beautiful moments yet to come. 💖
+                        </p>
+                    </div>
+
+                    <div class="letter-closing">
+                        <p>With all my love,</p>
+                        <p class="letter-signature">Forever Yours</p>
+                    </div>
+
+                    <div class="letter-footer">
+                        <div class="heart-trail">
+                            <span>❤️</span><span>💕</span><span>💖</span><span>💗</span><span>💝</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final Message Section -->
+        <section class="final-section">
+            <div class="final-content glass-card">
+                <div class="final-hearts">
+                    <span class="floating-emoji">💕</span>
+                    <span class="floating-emoji">💖</span>
+                    <span class="floating-emoji">💗</span>
+                </div>
+                <h2 class="final-title">You Mean Everything to Me</h2>
+                <p class="final-message">
+                    Thank you for being you. Thank you for choosing me.
+                    Here's to another year of love, laughter, and making beautiful memories together.
+                </p>
+                <div class="final-signature">
+                    <span class="heart-beat">❤️</span>
+                    <span>Forever & Always</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Photo Lightbox -->
+    <div id="lightbox" class="lightbox hidden">
+        <button class="lightbox-close" aria-label="Close">×</button>
+        <button class="lightbox-prev" aria-label="Previous">‹</button>
+        <button class="lightbox-next" aria-label="Next">›</button>
+        <div class="lightbox-content">
+            <img id="lightbox-image" src="" alt="Enlarged photo">
+            <p id="lightbox-caption" class="lightbox-caption"></p>
+        </div>
+    </div>
+
+    <!-- Audio Element -->
+    <audio id="birthday-song" loop>
+        <source src="song.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Music Toggle Button -->
+    <button id="music-toggle" class="music-toggle hidden" aria-label="Toggle Music">
+        <span class="music-icon">🎵</span>
+        <span class="music-waves">
+            <span></span><span></span><span></span>
+        </span>
+    </button>
+
+    <!-- Scroll to Top Button -->
+    <button id="scroll-top" class="scroll-top hidden" aria-label="Scroll to top">
+        <span>↑</span>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
